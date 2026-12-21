@@ -44,7 +44,22 @@ DEFAULT_YEAR = "2026"
 DEFAULT_VIEW = "APPCAT"  # appropriation category
 MAX_STEPS = 14
 
-client = OpenAI(api_key=GROQ_API_KEY, base_url="https://api.groq.com/openai/v1")
+client: Optional[OpenAI] = None
+
+
+def get_llm_client() -> OpenAI:
+    global client
+    if not GROQ_API_KEY:
+        raise RuntimeError(
+            "Groq API key is not configured. Set GROQ_API_KEY "
+            "(get a key at https://console.groq.com/keys)."
+        )
+    if client is None:
+        client = OpenAI(
+            api_key=GROQ_API_KEY,
+            base_url="https://api.groq.com/openai/v1",
+        )
+    return client
 
 st.set_page_config(page_title="Timor-Leste Budget Agent", layout="wide")
 
@@ -54,7 +69,7 @@ st.set_page_config(page_title="Timor-Leste Budget Agent", layout="wide")
 # ---------------------------------------------------------------------------
 def ask_llm(prompt: str, max_tokens: int = 800) -> dict:
     try:
-        resp = client.chat.completions.create(
+        resp = get_llm_client().chat.completions.create(
             model=MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
