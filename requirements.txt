@@ -1,0 +1,11 @@
+streamlit
+playwright
+openai
+pandas
+beautifulsoup4
+lxml
+python-dotenv
+
+pytest
+python-dotenv
+# add your other packages here (e.g., streamlit, groq, pandas, etc.)
