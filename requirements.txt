@@ -1,0 +1,8 @@
+pandas
+streamlit
+beautifulsoup4
+lxml
+python-dotenv
+openai
+playwright
+pytest
