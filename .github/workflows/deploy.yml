@@ -1,0 +1,18 @@
+name: GFS scraping agent
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements.txt
+      - run: pytest   # or whatever tests you have
+
+  # Add a deploy job that talks to Render/Railway/your server via API or SSH
